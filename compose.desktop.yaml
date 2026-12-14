@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    image: ${GF_APP_IMAGE:-gradeforecast:local}
+    pull_policy: never
+    network_mode: host
+    user: "${GF_UID:?}:${GF_GID:?}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp
+    environment:
+      DISPLAY: "${DISPLAY:?}"
+      QT_QPA_PLATFORM: xcb
+      QT_X11_NO_MITSHM: "1"
+      HOME: /tmp
+      XDG_DATA_HOME: /data
+      XAUTHORITY: /run/gui.auth
+      PGPASSFILE: /run/app.pgpass
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${GF_XAUTH:?}:/run/gui.auth:ro
+      - ${GF_PGPASS:?}:/run/app.pgpass:ro
+      - ${GF_DATA:?}:/data/NSTU/grade_forecast
+      - ${GF_EXPORT:?}:/exports

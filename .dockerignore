@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!CMakeLists.txt
+!/*.cpp
+!/*.h
+!sql/
+!sql/queries/
+!sql/queries/*.sql

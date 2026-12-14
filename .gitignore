@@ -1,0 +1,16 @@
+/build/
+/cmake-build-*/
+/secrets/
+/exports/
+/tmp/
+*.dat
+*.tmp
+gradeforecast-images.tar.gz
+*.dump
+/dist/
+*.csv
+*.tsv
+*.zip
+*.run
+*.pgpass
+.env
