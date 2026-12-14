@@ -1,0 +1,13 @@
+**
+!CMakeLists.txt
+!*.cpp
+!*.h
+!db/init/01-create-app-role.sql
+!db/init/02-schema.sql
+!db/init/03-course-plans.sql
+!db/init/04-accounts.sql
+!sql/queries/*.sql
+!portable/start.sh
+!portable/install.sh
+!portable/bundle.sh
+!portable/README.md
